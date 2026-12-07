@@ -1,9 +1,20 @@
--- Grounded in actorx-gate (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
+import Std
 namespace LeanVerify
-def actorx_gateUnitCostWei : Nat := 100000
-def actorx_gateMaxCap : Nat := 10000
-def actorx_gateDecimals : Nat := 18
-inductive ActorxGateErr where
-  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
+
+abbrev Address := Fin (2 ^ 160)
+abbrev RegistryKey := Fin (2 ^ 256)
+abbrev Payload := List UInt8
+abbrev Registry := RegistryKey → Payload
+
+structure Caller where
+  address : Address
+  nonzero : address ≠ 0
+
+inductive CallError where
+  | unauthorized
+  | reentrancyDetected
+  | invalidParameter
+  | zeroAddress
   deriving Repr, DecidableEq
+
 end LeanVerify
